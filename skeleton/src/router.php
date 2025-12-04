@@ -1,20 +1,19 @@
 <?php
-require 'utils/utils.php';
-require 'utils/splAutoload.php';
+require "utils/utils.php";
+require "utils/splAutoload.php";
 
-$path = $_SERVER['REDIRECT_URL'];
+$path = $_SERVER["REDIRECT_URL"];
 
-
-if ($path == '/') {
-	require 'controllers/indexController.php';
+if ($path == "/") {
+  require "controllers/moviesController.php";
 } else {
-	$path = explode('/', $path)[1];
+  $path = explode("/", $path)[1];
 
-	$controlleur = 'controllers/' . $path . 'Controller.php';
+  $controlleur = "controllers/" . $path . "Controller.php";
 
-	if (file_exists($controlleur)) {
-		require $controlleur;
-	} else {
-		require 'views/404.php';
-	}
+  if (file_exists($controlleur)) {
+    require $controlleur;
+  } else {
+    require "views/404.php";
+  }
 }

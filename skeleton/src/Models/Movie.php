@@ -74,18 +74,29 @@ class Movie extends Database
     $queryExecute->execute();
     return $queryExecute->fetchAll(\PDO::FETCH_ASSOC);
   }
-  
- 	public function register()
-	{
-		$queryExecute = $this->db->prepare("INSERT INTO `movies`(`title`, `type`, `genre`, `rating`, `is_watched`) 
+
+  public function getIs_watched()
+  {
+    return $this->is_watched;
+  }
+
+  public function setIs_watched($value)
+  {
+    $this->is_watched = $value;
+  }
+
+  public function register()
+  {
+    $queryExecute = $this->db
+      ->prepare("INSERT INTO `movies`(`title`, `type`, `genre`, `rating`, `is_watched`)
 			VALUES (:title, :type, :genre, :rating, :is_watched)");
- 
-		$queryExecute->bindValue(':title', $this->title, PDO::PARAM_STR);
-		$queryExecute->bindValue(':type', $this->type, PDO::PARAM_STR);
-		$queryExecute->bindValue(':genre', $this->genre, PDO::PARAM_STR);
-		$queryExecute->bindValue(':rating', $this->rating, PDO::PARAM_STR);
-		$queryExecute->bindValue(':is_watched', $this->is_watched, PDO::PARAM_STR);
- 
-		return $queryExecute->execute();
-	}
+
+    $queryExecute->bindValue(":title", $this->title, PDO::PARAM_STR);
+    $queryExecute->bindValue(":type", $this->type, PDO::PARAM_STR);
+    $queryExecute->bindValue(":genre", $this->genre, PDO::PARAM_STR);
+    $queryExecute->bindValue(":rating", $this->rating, PDO::PARAM_INT);
+    $queryExecute->bindValue(":is_watched", $this->is_watched, PDO::PARAM_INT);
+
+    return $queryExecute->execute();
+  }
 }

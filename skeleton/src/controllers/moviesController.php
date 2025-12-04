@@ -13,22 +13,23 @@ try {
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $newMovie = new Movie();
-  $title = $_POST["title"];
+  $title = htmlspecialchars(trim($_POST["title"]));
   $type = $_POST["type"];
-  $rating = $_POST["rating"];
+  $is_watched = isset($_POST["is_watched"]);
 
   try {
     $newMovie->setTitle($title);
     $newMovie->setType($type);
-    $newMovie->setRating($rating);
+    $newMovie->setIs_watched($is_watched);
     $newMovie->register();
-    header("Location: movies.php");
+    header("Location: /movies");
     exit();
   } catch (Exception $e) {
     $error["register"] = $e->getMessage();
-    render("index", false, [
-      "error" => $error,
-    ]);
   }
-  
 }
+
+render("movies", false, [
+  "allMovies" => $allMovies,
+  "error" => $error,
+]);
