@@ -27,14 +27,18 @@ ob_start(); ?>
 <div>
 <?php if (!empty($allMovies)) { ?>
     <?php foreach ($allMovies as $movie) { ?>
-      <p> <?php echo htmlspecialchars($movie["title"]); ?> / <?php
- echo htmlspecialchars($movie["type"]);
- if (!empty($movie["genre"])) {
-   echo htmlspecialchars($movie["genre"]); ?> / <?php
- }
- if ($movie["is_watched"] !== 0) { ?> Vu <?php } else { ?>
-        A voir <?php }
- ?> </p> <?php } ?>
+      <p> <?php
+      echo htmlspecialchars($movie["title"]) . "/";
+      echo htmlspecialchars($movie["type"]);
+      if (!empty($movie["genre"])) {
+        echo htmlspecialchars($movie["genre"]);
+      }
+      if ($movie["is_watched"] !== 0) {
+        echo "/Vu";
+      } else {
+        echo "/A voir";
+      }
+      ?> </p> <?php } ?>
 
   <?php } ?>
 </div>
