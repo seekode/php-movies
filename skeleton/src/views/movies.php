@@ -7,13 +7,13 @@
     <input id="title" type="text" name="title" placeholder="title" required>
     <?php if (!empty($error) && !empty($error['title'])) {
     ?><small><?= $error['title'] ?></small> <?php
-                                            } ?>
+                                        } ?>
 
     <label for="type">type</label>
     <input id="type" type="text" name="type" placeholder="Film or serie" required>
     <?php if (!empty($error) && !empty($error['type'])) {
     ?><small><?= $error['type'] ?></small> <?php
-                                            } ?>
+                                        } ?>
 
 
     <label for="genre">Genre</label>
@@ -31,7 +31,7 @@
     <input id="is_watched" type="text" name="is_watched" placeholder="Yes : 1 or No: -1">
     <?php if (!empty($error) && !empty($error['is_watched'])) {
     ?><small><?= $error['is_watched'] ?></small> <?php
-                                            } ?>
+                                                } ?>
     <button type="submit" name="soumission">Sousmettre</button>
 
     <?php

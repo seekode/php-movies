@@ -32,8 +32,7 @@ class Movie extends Database
     }
     public function setType($value)
     {
-        if (empty($value)) throw new Exception('title is required');
-        if ($value != 'film') throw new Exception('film');
+        if ($value != 'film' && $value != 'film') throw new Exception('film');
     }
 
     public function getGenre()
@@ -90,7 +89,7 @@ class Movie extends Database
     public function registerMovies()
     {
         $queryExecute = $this->db->prepare("INSERT INTO `movies`(`title`, `type`, `genre`, `rating`, `is_watched`) 
-			VALUES (:title, :type, :genre, :rating, :is_watched)");
+			VALUES (:title, :type , :genre, :rating, :is_watched)");
 
         $queryExecute->bindValue(':title', $this->title, PDO::PARAM_STR);
         $queryExecute->bindValue(':type', $this->type, PDO::PARAM_STR);
